@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FFF8FA;
+    color: #1E293B;
+  }
+}
+
+.font-serif-luxury {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Efeito sutil de gradiente perolado */
+.bg-pearl-gradient {
+  background: radial-gradient(circle at 50% 0%, #FFF0F5 0%, #FFF8FA 70%, #FDF2F8 100%);
+}
+
+.bg-gold-shimmer {
+  background: linear-gradient(135deg, #D4AF37 0%, #F5E6B3 50%, #C5A059 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #B8860B 0%, #D4AF37 40%, #E5C158 70%, #996515 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-pink-gradient {
+  background: linear-gradient(135deg, #FF1493 0%, #E0115F 60%, #C71585 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Moldura dourada elegante */
+.gold-border-glow {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 10px 30px -10px rgba(224, 17, 95, 0.08), 0 0 15px rgba(212, 175, 55, 0.15);
+}

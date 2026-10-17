@@ -1,0 +1,6 @@
+{
+  "name": "Pietra 15 Anos - Convite e RSVP",
+  "description": "Landing page de 15 anos para Pietra Leticia Berlanda Barreto com confirmação de presença (RSVP), lista de presentes, QR code e painel administrativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

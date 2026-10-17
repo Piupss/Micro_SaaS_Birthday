@@ -1,0 +1,6 @@
+{
+  "summary": "Plano de implementação completo para a Landing Page de 15 Anos da Pietra Leticia Berlanda Barreto, incluindo identidade visual rosa choque/dourado, seções do convite, fluxo de RSVP com validação de telefone único e limite de 5 convidados, QR code do Google Drive, painel /admin com Supabase Auth, e script SQL para produção.",
+  "updatedAt": "2026-10-17T13:53:28.516293262Z",
+  "requestFeedback": true,
+  "userFacing": true
+}
