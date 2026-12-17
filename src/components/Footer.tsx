@@ -1,6 +1,5 @@
 import React from 'react';
-import { Heart, Sparkles, Lock } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Heart, Sparkles } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -30,18 +29,6 @@ export const Footer: React.FC = () => {
             © {new Date().getFullYear()} Pietra Leticia. Todos os direitos reservados.
           </p>
 
-          <div className="flex items-center gap-4">
-            <span className="text-slate-300">·</span>
-            {/* Link sutil para administração direta */}
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1 text-slate-400 hover:text-slate-600 transition-colors"
-              title="Acesso dos organizadores"
-            >
-              <Lock className="w-3 h-3" />
-              <span>Painel</span>
-            </Link>
-          </div>
         </div>
 
       </div>

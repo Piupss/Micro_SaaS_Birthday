@@ -182,37 +182,16 @@ export const AdminPage: React.FC = () => {
         setAuthLoading(false);
       }
     } else {
-      // Modo preview / teste local imediato
-      if (email.trim() && password.length >= 6) {
-        setIsAuthenticated(true);
+      // Entrada sem Supabase: apenas em desenvolvimento local (nunca em produção)
+      if (import.meta.env.DEV) {
+        if (email.trim() && password.length >= 6) {
+          setIsAuthenticated(true);
+        } else {
+          setAuthError('Digite um e-mail e uma senha de no mínimo 6 dígitos para acessar.');
+        }
       } else {
-        setAuthError('Digite um e-mail e uma senha de no mínimo 6 dígitos para acessar.');
+        setAuthError('Painel indisponível: autenticação não configurada.');
       }
-      setAuthLoading(false);
-    }
-  };
-
-  // Criar primeiro usuário admin no Supabase se ainda não existir
-  const handleSignUpAdmin = async () => {
-    if (!isSupabaseConfigured || !supabase) {
-      setAuthError('Configure as variáveis VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no arquivo .env primeiro.');
-      return;
-    }
-    if (!email || !password || password.length < 6) {
-      setAuthError('Preencha um e-mail válido e uma senha com pelo menos 6 caracteres para cadastrar o admin.');
-      return;
-    }
-    setAuthLoading(true);
-    try {
-      const { data, error } = await supabase.auth.signUp({
-        email: email.trim(),
-        password
-      });
-      if (error) throw error;
-      setAuthSuccessMsg('Usuário criado com sucesso no Supabase! Verifique se recebeu confirmação de e-mail ou tente fazer o login.');
-    } catch (err: any) {
-      setAuthError(err.message || 'Erro ao registrar usuário admin.');
-    } finally {
       setAuthLoading(false);
     }
   };
@@ -437,7 +416,7 @@ export const AdminPage: React.FC = () => {
             </p>
           </div>
 
-          {!isSupabaseConfigured && (
+          {import.meta.env.DEV && !isSupabaseConfigured && (
             <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
               <div className="flex items-center gap-1.5 font-bold text-amber-950">
                 <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
@@ -513,15 +492,6 @@ export const AdminPage: React.FC = () => {
               )}
             </button>
 
-            {isSupabaseConfigured && (
-              <button
-                type="button"
-                onClick={handleSignUpAdmin}
-                className="w-full py-2 text-xs text-slate-500 hover:text-slate-800 transition-colors text-center"
-              >
-                Cadastrar este e-mail como novo admin no Supabase
-              </button>
-            )}
           </form>
 
           <div className="mt-6 pt-5 border-t border-slate-100 text-center">
